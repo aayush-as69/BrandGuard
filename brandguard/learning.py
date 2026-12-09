@@ -21,7 +21,7 @@ import sqlite3
 from collections import Counter
 from typing import Optional
 
-from . import benchmark, engine, llm
+from . import benchmark, engine, llm, versions
 from .db import now
 from .errors import NotFound
 
@@ -216,7 +216,11 @@ def apply(conn: sqlite3.Connection, user_id: int, suggestion_id: str, note: Opti
     before = benchmark.run(conn)
     run_before = benchmark.save(conn, user_id, before, f"Before: {found['title']}")
     try:
+        if action["kind"] == "rule_note":
+            versions.sync(conn, action["code"], user_id)  # keep what was live before this change in the rule history
         b, a, summary = _do(conn, action)
+        if action["kind"] == "rule_note":
+            versions.sync(conn, action["code"], user_id, f"Quality suggestion: {summary}")
         conn.commit()
     except BaseException:
         conn.rollback()
@@ -254,7 +258,9 @@ def revert(conn: sqlite3.Connection, user_id: int, change_id: int) -> dict:
         current = conn.execute("SELECT text FROM rules WHERE code=?", (row["target"],)).fetchone()
         if not current or current["text"] != after["text"]:
             raise ValueError("The rule was edited after this change, so it cannot be undone automatically. Edit it by hand.")
+        versions.sync(conn, row["target"], user_id)
         conn.execute("UPDATE rules SET text=? WHERE code=?", (before["text"], row["target"]))
+        versions.sync(conn, row["target"], user_id, f"Undid Quality suggestion: {row['summary']}")
     conn.execute("UPDATE kb_changes SET reverted_at=?, reverted_by=? WHERE id=?", (now(), user_id, change_id))
     conn.commit()
     result = benchmark.run(conn)
