@@ -429,3 +429,6 @@ th{color:var(--muted);font-weight:600;font-size:var(--fs-meta);text-transform:up
 .u-cursor-default{cursor:default}.u-w35{width:35%}
 .u-mt8{margin-top:var(--s2)}.u-mt10{margin-top:var(--s3)}
 .u-warn-m6{color:var(--warning);margin:6px 0 0}
+.rewrites .diff{display:block;padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--sunk);border:1px solid var(--border);line-height:1.7}
+#global-search{white-space:nowrap}
+.rewrites .item>.btn{justify-self:start}

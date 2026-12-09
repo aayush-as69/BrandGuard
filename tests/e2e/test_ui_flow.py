@@ -128,3 +128,37 @@ def test_no_horizontal_scroll_on_main_screens(demo_server, name):
             assert overflow(pg) <= 1, f"{tab} overflows at {name}"
         assert not pg.errors, pg.errors
         browser.close()
+
+
+def test_main_features_survive_the_new_layout(demo_server):
+    """Quality tab, global search, sample banners and rewrite options all still work in the redesigned UI."""
+    with sync_api.sync_playwright() as p:
+        browser, pg = open_page(p, demo_server)
+        pg.click("[data-c=demoLogin]")
+        pg.wait_for_selector(".page-head")
+        pg.evaluate("async()=>{await api('/api/login',{json:{user_id:4,passcode:''}});await api('/api/kb/seed',{json:{}});"
+                    "ME=await api('/api/login',{json:{user_id:2,passcode:''}});await afterLogin()}")
+        pg.click("[data-c=showNew] >> nth=0")
+        pg.click("[data-c=sampleBanner] >> nth=0")                             # on-brand sample banner is measured from pixels
+        pg.wait_for_selector("#imgs .imgrow [data-k=check_id]:not([value=''])", state="attached")
+        pg.click("[data-c=loadDemo]")
+        expect(pg.locator("#nb")).not_to_have_value("")
+        pg.click("#rv-go")
+        pg.wait_for_selector("mark")
+        opener = pg.locator(".finding.sel [data-c=rewriteOpen]")
+        if not opener.count():                                                  # pick a body finding that offers rewrites
+            for i in range(pg.locator(".finding .f-btn").count()):
+                pg.locator(".finding .f-btn").nth(i).click()
+                if opener.count():
+                    break
+        assert opener.count(), "no finding offered rewrite options"
+        opener.click()
+        pg.wait_for_selector(".finding.sel .rewrites:not(.hidden)")
+        assert "Nothing changes until you click Use this" in pg.inner_text(".finding.sel .rewrites")
+        pg.click("#nav [data-tab=quality]")
+        pg.wait_for_selector("#main :text('Quality')")
+        pg.click("#global-search")
+        pg.wait_for_selector("#search-modal:not(.hidden)")
+        assert "\\n" not in pg.inner_text("body")                               # no stray escaped newlines rendered as text
+        assert not pg.errors, pg.errors
+        browser.close()
