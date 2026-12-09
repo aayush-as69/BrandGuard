@@ -1,7 +1,7 @@
 /* Click and key dispatch (no inline handlers, so the CSP can forbid inline script), then start */
 /* One delegated listener replaces inline handlers, so the page can run under a CSP with no inline script. */
-const ACTIONS={searchOpen,searchClose,searchRun,searchResult,render,focusSignin,demoLogin,demoFill,pick,goLogin,goHome,brandHome,togglePw,goTab,moreContent,tourStart,tourStep,tourDo,tourClose,act,approve,addImgRow,comment,createContent,decide,decideDismiss,decideEdit,doImport,kbDel,kbEdit,kbTab,kbClear,loadDemo,openContent,closeContent,removeRow,reqChanges,revise,seed,showNew,toggle,toDecision,qualityRun,qualityApply,qualityUndo,rewriteOpen,rewriteUse,sampleBanner};
-const ELEMENT_ACTIONS=new Set(['removeRow','kbEdit','kbDel']);
+const ACTIONS={searchOpen,searchClose,searchRun,searchResult,render,focusSignin,demoLogin,demoFill,pick,goLogin,goHome,brandHome,togglePw,goTab,moreContent,tourStart,tourStep,tourDo,tourClose,act,approve,addImgRow,comment,createContent,decide,decideDismiss,decideEdit,doImport,kbDel,kbEdit,kbTab,kbClear,loadDemo,openContent,closeContent,removeRow,reqChanges,revise,seed,showNew,toggle,toDecision,qualityRun,qualityApply,qualityUndo,rewriteOpen,rewriteUse,sampleBanner,ruleOpen,ruleBack,ruleCompare,rulePublish,ruleDiscard,ruleRollback};
+const ELEMENT_ACTIONS=new Set(['removeRow','kbEdit','kbDel','ruleOpen']);
 function dispatch(t){
   const fn=ACTIONS[t.dataset.c];if(!fn)return;
   // A control that is already working ignores a second click, so nothing is submitted twice.
