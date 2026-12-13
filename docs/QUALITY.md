@@ -23,7 +23,7 @@ request is refused. Restricted findings never reveal restricted wording. Wording
 it, on masked text (see [Privacy](PRIVACY.md)); if the AI fails, the rule-based options remain. With no AI, an isolated finding may
 have only one distinct option because balanced and full can be identical.
 
-API: `GET /api/findings/<id>/rewrites`, and `POST /api/findings/<id>/decide` with `action: "rewrite"`, `text` and `strength`.
+API: `POST /api/findings/<id>/rewrites` (optional `{"use_ai": true}` adds AI wording on masked text), and `POST /api/findings/<id>/decide` with `action: "rewrite"`, `text` and `strength`.
 
 ## Measured image checks
 

@@ -15,10 +15,10 @@ For a team of tens of people it is enough. For many concurrent writers or severa
 
 | | Development (default) | Staging | Production |
 |---|---|---|---|
-| `BRANDGUARD_ENV` | unset | `staging` | `production` |
-| Sign-in | local demo identities | real accounts | real accounts (enforced) |
-| `BRANDGUARD_SECRET` | auto-generated beside the DB | required in practice | **required, the app refuses to start without it** |
-| Secure cookies | no | behind HTTPS | yes |
+| `BRANDGUARD_ENV` | unset | `staging` (any value other than `production` is treated like development) | `production` |
+| Sign-in | local demo identities | real accounts, by setting `BRANDGUARD_AUTH=accounts` | real accounts (default; demo auth needs `BRANDGUARD_PASSCODE`) |
+| `BRANDGUARD_SECRET` | auto-generated beside the DB | auto-generated if unset; set it in practice | **required, the app refuses to start without it** |
+| Secure cookies | no | no (the `Secure` flag is set only in production; serve over HTTPS anyway) | yes |
 | Demo workspace | available locally | off by default | off by default; enable only on an isolated demo deployment with `BRANDGUARD_SEED_DEMO=1` and `BRANDGUARD_DEMO_PASSWORD` |
 
 Staging should use `BRANDGUARD_AUTH=accounts`, its own database and its own API key, so a test never touches real content.

@@ -9,6 +9,8 @@ Use this folder as the technical reference for operating and validating BrandGua
 | [Quality](QUALITY.md) | Checked rewrites, measured image checks, the quality benchmark and the learning loop |
 | [Security](SECURITY.md) | Accounts, sessions, roles, source access, request protections, upload limits, and known boundaries |
 | [Privacy](PRIVACY.md) | Stored data, AI provider disclosure, masking, logging, retention, and deletion |
+| [Screenshots](screenshots/README.md) | Which application screenshots to capture, and the capture checklist |
+| [Contributing](../CONTRIBUTING.md) | Local setup, checks before a pull request, and contribution guidelines |
 
 ## Before using real brand data
 
